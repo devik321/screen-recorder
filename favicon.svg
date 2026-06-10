@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="recGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff416c"/>
+      <stop offset="100%" style="stop-color:#ff4b2b"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="45" fill="#1a1a2e"/>
+  
+  <!-- Record button -->
+  <circle cx="50" cy="50" r="20" fill="url(#recGrad)">
+    <animate attributeName="r" values="18;22;18" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Inner dot -->
+  <circle cx="50" cy="50" r="10" fill="white"/>
+  
+  <!-- Outer ring -->
+  <circle cx="50" cy="50" r="35" fill="none" stroke="#ff416c" stroke-width="2" opacity="0.5">
+    <animate attributeName="r" values="30;38;30" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

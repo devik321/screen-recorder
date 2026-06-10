@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen Recorder Pro</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <button id="theme-toggle" class="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="rec-dot"></div>
+                <h1>Screen Recorder Pro</h1>
+            </div>
+            <p class="subtitle">Record your screen, window, or tab with audio</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <div class="preview-container">
+                    <video id="preview" autoplay muted playsinline></video>
+                    <div id="preview-placeholder" class="preview-placeholder">
+                        <i class="fas fa-desktop"></i>
+                        <p>Select a source to preview</p>
+                    </div>
+                    
+                    <!-- Recording Timer -->
+                    <div id="recording-timer" class="recording-timer" style="display: none;">
+                        <div class="rec-indicator"></div>
+                        <span id="timer">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls-section">
+                <!-- Source Selection -->
+                <div class="control-group">
+                    <h3><i class="fas fa-display"></i> Source</h3>
+                    <div class="source-options">
+                        <button class="source-btn active" data-source="screen">
+                            <i class="fas fa-desktop"></i>
+                            <span>Full Screen</span>
+                        </button>
+                        <button class="source-btn" data-source="window">
+                            <i class="fas fa-window-maximize"></i>
+                            <span>Window</span>
+                        </button>
+                        <button class="source-btn" data-source="tab">
+                            <i class="fas fa-window-restore"></i>
+                            <span>Browser Tab</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Audio Options -->
+                <div class="control-group">
+                    <h3><i class="fas fa-microphone"></i> Audio</h3>
+                    <div class="audio-options">
+                        <label class="audio-label">
+                            <input type="checkbox" id="system-audio" checked>
+                            <span>System Audio</span>
+                        </label>
+                        <label class="audio-label">
+                            <input type="checkbox" id="mic-audio">
+                            <span>Microphone</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Quality Settings -->
+                <div class="control-group">
+                    <h3><i class="fas fa-sliders-h"></i> Settings</h3>
+                    <div class="settings-grid">
+                        <div class="setting">
+                            <label>Quality</label>
+                            <select id="quality">
+                                <option value="high">High (1080p)</option>
+                                <option value="medium" selected>Medium (720p)</option>
+                                <option value="low">Low (480p)</option>
+                            </select>
+                        </div>
+                        <div class="setting">
+                            <label>Format</label>
+                            <select id="format">
+                                <option value="webm" selected>WebM</option>
+                                <option value="mp4">MP4</option>
+                            </select>
+                        </div>
+                        <div class="setting">
+                            <label>Frame Rate</label>
+                            <select id="fps">
+                                <option value="60">60 FPS</option>
+                                <option value="30" selected>30 FPS</option>
+                                <option value="24">24 FPS</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="start-btn" class="btn btn-record">
+                        <i class="fas fa-circle"></i> Start Recording
+                    </button>
+                    <button id="pause-btn" class="btn btn-pause" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button id="stop-btn" class="btn btn-stop" disabled>
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                </div>
+
+                <!-- Recording Info -->
+                <div id="recording-info" class="recording-info" style="display: none;">
+                    <div class="info-card">
+                        <span>Duration</span>
+                        <strong id="info-duration">00:00</strong>
+                    </div>
+                    <div class="info-card">
+                        <span>Size</span>
+                        <strong id="info-size">0 MB</strong>
+                    </div>
+                    <div class="info-card">
+                        <span>Status</span>
+                        <strong id="info-status">Recording...</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recordings List -->
+        <section class="recordings-section">
+            <div class="section-header">
+                <h2><i class="fas fa-folder-open"></i> Your Recordings</h2>
+                <button id="clear-all" class="btn-clear">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+            <div id="recordings-list" class="recordings-grid">
+                <div class="empty-recordings">
+                    <i class="fas fa-video-slash"></i>
+                    <h3>No recordings yet</h3>
+                    <p>Start recording to see your videos here</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Recording saved!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
